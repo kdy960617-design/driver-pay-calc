@@ -1,0 +1,21 @@
+{
+  "name": "기사님 수당·세금 계산기",
+  "short_name": "수당계산기",
+  "description": "셔틀·버스·영업용 기사님을 위한 월급, 연장·야간·휴일 수당, 4대 보험과 세금 계산기",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#eef1f7",
+  "theme_color": "#1c3374",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
