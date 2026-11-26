@@ -6,7 +6,20 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1c3374">
 <title>기사님 수당·세금 계산기</title>
-<meta name="description" content="셔틀·버스·영업용 기사님을 위한 월급, 연장·야간·휴일 수당, 4대 보험과 세금 계산기. 근무 시간을 기록하면 이번 달 예상 실수령액을 바로 계산해 드려요.">
+<meta name="description" content="셔틀·버스·영업용 기사님을 위한 월급, 연장·야간·휴일 수당, 2026년 4대 보험과 세금 계산기. 근무 시간을 기록하면 이번 달 예상 실수령액을 바로 계산해 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="기사님 수당·세금 계산기">
+<meta property="og:title" content="기사님 수당·세금 계산기">
+<meta property="og:description" content="초과·야간·휴일근무 수당부터 2026년 4대보험·세금 공제 후 예상 실수령액까지 한 번에 계산해 보세요.">
+<meta property="og:url" content="https://kdy960617-design.github.io/driver-pay-calc/">
+<meta property="og:image" content="https://kdy960617-design.github.io/driver-pay-calc/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="기사님 수당·세금 계산기">
+<meta name="twitter:description" content="초과·야간·휴일근무 수당부터 2026년 4대보험·세금 공제 후 예상 실수령액까지 한 번에 계산해 보세요.">
+<meta name="twitter:image" content="https://kdy960617-design.github.io/driver-pay-calc/icon-512.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -391,7 +404,7 @@
       </span>
       <div>
         <h1>기사님 수당 계산기</h1>
-        <p class="sub">초과근무 · 4대보험 · 세금까지 한 번에</p>
+        <p class="sub">초과근무 · 2026년 4대보험 · 세금까지 한 번에</p>
       </div>
     </div>
     <span class="tag">BETA</span>
@@ -538,10 +551,10 @@
 
         <div class="divider-label">공제</div>
         <div class="rows">
-          <div class="row"><span class="k">국민연금 <em>4.5%</em></span><span class="v" id="rowPension">0원</span></div>
-          <div class="row"><span class="k">건강보험 <em>3.545%</em></span><span class="v" id="rowHealth">0원</span></div>
-          <div class="row"><span class="k">장기요양 <em>건강보험료의 12.95%</em></span><span class="v" id="rowLtc">0원</span></div>
-          <div class="row"><span class="k">고용보험 <em>0.9%</em></span><span class="v" id="rowEmploy">0원</span></div>
+          <div class="row"><span class="k">국민연금 <em>2026년 4.75%</em></span><span class="v" id="rowPension">0원</span></div>
+          <div class="row"><span class="k">건강보험 <em>2026년 3.595%</em></span><span class="v" id="rowHealth">0원</span></div>
+          <div class="row"><span class="k">장기요양 <em>건강보험료의 13.14%</em></span><span class="v" id="rowLtc">0원</span></div>
+          <div class="row"><span class="k">고용보험 <em>2026년 0.9%</em></span><span class="v" id="rowEmploy">0원</span></div>
           <div class="row"><span class="k">근로소득세 <em>간이세액 근사</em></span><span class="v" id="rowTax">0원</span></div>
           <div class="row"><span class="k">지방소득세 <em>소득세의 10%</em></span><span class="v" id="rowLocal">0원</span></div>
           <div class="row total"><span class="k">공제 합계</span><span class="v" id="rowDeduct">0원</span></div>
@@ -562,7 +575,8 @@
         </div>
 
         <p class="note">
-          <b>계산 기준</b> · 4대 보험은 비과세 식대 20만 원을 뺀 과세표준에 근로자 부담분으로 계산했어요.
+          <b>2026년 계산 기준</b> · 4대 보험은 국민연금 4.75% · 건강보험 3.595% · 장기요양(건강보험료의 13.14%) · 고용보험 0.9%로,
+          비과세 식대 20만 원을 뺀 과세표준에 근로자 부담분을 계산했어요.
           소득세는 부양가족 수만 반영한 간이세액 근사치라서 실제 원천징수·연말정산 결과와 조금 다를 수 있어요.
           휴일 8시간 초과분은 2배 가산이 원칙이지만 여기서는 1.5배로 단순 계산해요.
         </p>
@@ -755,7 +769,12 @@
     var n = Number(String(v == null ? '' : v).replace(/[^0-9.]/g, ''));
     return isFinite(n) ? n : 0;
   }
-  function floor10(n) { return Math.floor(n / 10) * 10; }
+  // 10원 미만 버림. 3600000*0.009=32399.999999999996 같은 부동소수 오차를 먼저 정리한다.
+  function floor10(n) {
+    if (!isFinite(n)) return 0;
+    var v = Math.round(n * 100) / 100;
+    return Math.floor(v / 10) * 10;
+  }
   function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
   function won(n) { return fmt(n) + '원'; }
   function fmtHours(n) {
@@ -780,9 +799,9 @@
     else ded = 14750000 + (annual - 100000000) * 0.02;
 
     var workIncome = annual - ded;
-    var pension = annual * 0.045;
-    var health = annual * 0.03545;
-    var ltc = health * 0.1295;
+    var pension = annual * 0.0475;
+    var health = annual * 0.03595;
+    var ltc = health * 0.1314;
     var employ = annual * 0.009;
     var personal = 1500000 * Math.max(1, dependents || 1);
 
@@ -839,10 +858,11 @@
     var gross = base + otPay + nightPay + holPay + allowance;
     var taxable = Math.max(0, gross - Math.min(allowance, 200000));
 
-    var pension = floor10(taxable * 0.045);
-    var health = floor10(taxable * 0.03545);
-    var ltc = floor10(health * 0.1295);
-    var employ = floor10(taxable * 0.009);
+    /* 2026년 근로자 부담 4대 보험료율 */
+    var pension = floor10(taxable * 0.0475);   // 국민연금 4.75%
+    var health = floor10(taxable * 0.03595);   // 건강보험 3.595%
+    var ltc = floor10(health * 0.1314);        // 장기요양보험료의 13.14%
+    var employ = floor10(taxable * 0.009);     // 고용보험 0.9%
     var tax = estimateIncomeTax(taxable, Math.max(1, Math.round(num(s.dependents) || 1)));
     var local = floor10(tax * 0.1);
 
